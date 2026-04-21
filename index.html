@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta del Restaurante</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 font-sans transition-colors duration-300">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-8 relative">
+            <button id="dark-mode-btn" class="absolute top-0 right-0 p-2 bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-300" onclick="toggleDarkMode()">
+                <i id="dark-icon" class="fas fa-moon text-gray-800 dark:text-white"></i>
+            </button>
+            <h1 class="text-4xl font-bold text-gray-800 dark:text-white">Carta del Restaurante</h1>
+            <p class="text-gray-600 dark:text-gray-300 mt-2">Disfruta de nuestros deliciosos platos</p>
+        </header>
+
+        <nav class="flex justify-center mb-8">
+            <button id="btn-comidas" class="px-6 py-2 mx-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition duration-300 flex items-center" onclick="showSection('comidas')">
+                <i class="fas fa-utensils mr-2"></i> Comidas
+            </button>
+            <button id="btn-bebidas" class="px-6 py-2 mx-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition duration-300 flex items-center" onclick="showSection('bebidas')">
+                <i class="fas fa-wine-glass mr-2"></i> Bebidas
+            </button>
+            <button id="btn-postres" class="px-6 py-2 mx-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition duration-300 flex items-center" onclick="showSection('postres')">
+                <i class="fas fa-ice-cream mr-2"></i> Postres
+            </button>
+        </nav>
+
+        <div id="comidas" class="section">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">Comidas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-utensils mr-2"></i> Pasta Carbonara</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Deliciosa pasta con salsa cremosa y tocino.</p>
+                    <p class="text-lg font-semibold text-blue-600 dark:text-blue-400">$12.99</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-hamburger mr-2"></i> Hamburguesa Clásica</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Hamburguesa con queso, lechuga y tomate.</p>
+                    <p class="text-lg font-semibold text-blue-600 dark:text-blue-400">$10.99</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-leaf mr-2"></i> Ensalada César</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Ensalada fresca con aderezo césar.</p>
+                    <p class="text-lg font-semibold text-blue-600 dark:text-blue-400">$8.99</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="bebidas" class="section hidden">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">Bebidas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-glass-whiskey mr-2"></i> Coca-Cola</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Refresco clásico.</p>
+                    <p class="text-lg font-semibold text-green-600 dark:text-green-400">$2.50</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-glass-whiskey mr-2"></i> Jugo de Naranja</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Jugo natural de naranja.</p>
+                    <p class="text-lg font-semibold text-green-600 dark:text-green-400">$3.00</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-coffee mr-2"></i> Café</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Café recién hecho.</p>
+                    <p class="text-lg font-semibold text-green-600 dark:text-green-400">$2.00</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="postres" class="section hidden">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">Postres</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-birthday-cake mr-2"></i> Tiramisú</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Postre italiano con café y mascarpone.</p>
+                    <p class="text-lg font-semibold text-purple-600 dark:text-purple-400">$6.99</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-ice-cream mr-2"></i> Helado de Vainilla</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Helado cremoso de vainilla.</p>
+                    <p class="text-lg font-semibold text-purple-600 dark:text-purple-400">$4.99</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white flex items-center"><i class="fas fa-birthday-cake mr-2"></i> Cheesecake</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">Tarta de queso con base de galleta.</p>
+                    <p class="text-lg font-semibold text-purple-600 dark:text-purple-400">$7.99</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Cambiar el estilo de los botones
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => {
+                button.classList.remove('bg-opacity-75');
+                button.classList.add('bg-opacity-100');
+            });
+            document.getElementById('btn-' + sectionId).classList.add('bg-opacity-75');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('dark-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Mostrar comidas por defecto
+        showSection('comidas');
+    </script>
+</body>
+</html>
